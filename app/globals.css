@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #050507;
+  --color-void-2: #0a0b0f;
+  --color-ink: #edeef3;
+  --color-ink-dim: #b7b8c2;
+  --color-graphite: #71727e;
+  --color-line: #1c1d24;
+  --color-accent: #3350ff;
+  --color-accent-soft: #8ea0ff;
+
+  --font-display: var(--font-grotesk);
+  --font-body: var(--font-grotesk);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+}
+
+:root {
+  color-scheme: dark;
+  --nav-h: 68px;
+  /* legibility veil colour (rgb triplet) — themed so text stays AA+ on any palette */
+  --veil-rgb: 5, 5, 7;
+}
+
+/* ============ PALETTE: LUMINOUS (violet cloud) ============
+   Second toggle state. A lit deep-indigo atmosphere instead of pure black.
+   Text is near-white lilac on deep violet → high contrast, fully legible. */
+:root[data-theme="luminous"] {
+  color-scheme: dark;
+  --color-void: #140f20;
+  --color-void-2: #1c1533;
+  --color-ink: #f5f2ff;
+  --color-ink-dim: #cec7ee;
+  --color-graphite: #948cb4;
+  --color-line: #2c2442;
+  --color-accent: #7d5cff;
+  --color-accent-soft: #b9aaff;
+  --veil-rgb: 20, 15, 33;
+}
+
+/* explicit BLACK state == the @theme defaults; named for clarity/parity */
+:root[data-theme="black"] {
+  --veil-rgb: 5, 5, 7;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-void);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 55%, transparent);
+  color: #fff;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* thin, quiet scrollbar */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1c1d24; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #2a2b34; }
+
+.font-mono { font-family: var(--font-mono), ui-monospace, monospace; }
+.font-serif { font-family: var(--font-serif), Georgia, serif; }
+
+/* mono HUD label */
+.hud {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-graphite);
+}
+
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: riseIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* scroll-triggered reveal for the home sections */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* animated scroll cue line */
+@keyframes scrollCue {
+  0% { transform: scaleY(0.25); transform-origin: top; opacity: 0.3; }
+  50% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(0.25); transform-origin: bottom; opacity: 0.3; }
+}
+.scroll-cue { animation: scrollCue 1.9s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .scroll-cue { animation: none; }
+}
