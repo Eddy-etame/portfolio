@@ -16,7 +16,7 @@ interface NavCard {
 }
 const HOME_CARDS: NavCard[] = [
   { label: "About", sub: "WHO I AM", href: "/about", ext: false, accent: "#8ea0ff" },
-  { label: "Inlet", sub: "SAAS · PRODUCT", href: "https://inlett.vercel.app/", ext: true, accent: "#2563EB" },
+  { label: "Inlet", sub: "SAAS · PRODUCT", href: "https://eam-inlet.vercel.app/", ext: true, accent: "#2563EB" },
   { label: "Boxing Center", sub: "IMMERSIVE · SUB-WORLD", href: "/work", ext: false, accent: "#E8001C" },
   { label: "Oxford Academic Complex", sub: "PROJECT", href: "/work", ext: false, accent: "#B8A98C" },
   { label: "PillarPayout", sub: "PRODUCT · LIVE", href: "https://pillarpayout-final.onrender.com/", ext: true, accent: "#4CC9FF" },

@@ -44,7 +44,7 @@ export const work: Work[] = [
     },
     category: { en: "SaaS · Product", fr: "SaaS · Produit" },
     meta: "Product · 2026",
-    url: "https://inlett.vercel.app/",
+    url: "https://eam-inlet.vercel.app/",
     thumb: "/thumbs/inlet.jpg",
     accent: "#2563EB",
     status: "live",
